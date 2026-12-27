@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "archie.push",
+	"version": "0.2.0",
+	"title": "Push notifications",
+	"description": "Sends a push notification to your devices when an agent answered and you haven't read it. Each device turns it on under Your settings, Notifications.",
+	"requires": ["pi.sessions", "pi.sign-in", "pi.preferences"]
+}

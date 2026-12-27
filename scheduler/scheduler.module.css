@@ -1,0 +1,354 @@
+/* The page (scheduler-page.tsx, schedule-card.tsx, run-list.tsx, action-view.tsx) and the title bar's count
+(scheduler-chip.tsx). Elanor's tokens. */
+
+.scroll {
+	container-type: inline-size;
+	inline-size: 100%;
+}
+
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+	box-sizing: border-box;
+	inline-size: 100%;
+	max-inline-size: 52rem;
+	margin-inline: auto;
+	padding: 2rem 1rem 4rem;
+}
+
+.head,
+.group,
+.part,
+.action,
+.about,
+.runText {
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+}
+
+.head {
+	gap: 0.25rem;
+}
+
+.group {
+	gap: 0.75rem;
+}
+
+.label {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-label);
+}
+
+.quiet,
+.problem,
+.text,
+.when,
+.last {
+	margin: 0;
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+
+.quiet,
+.last {
+	color: var(--semantic-color-text-secondary);
+}
+
+.empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+	border: 1px dashed var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-large);
+	padding: 3rem 1.5rem;
+	text-align: center;
+}
+
+.empty > svg {
+	color: var(--semantic-color-icon-secondary);
+}
+
+.empty > p {
+	max-inline-size: 28rem;
+}
+
+.card {
+	overflow: hidden;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-large);
+	background: var(--semantic-color-background-surface);
+}
+
+.card[data-state="proposed"] {
+	border-color: var(--semantic-color-border-information);
+}
+
+.top {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1rem;
+	padding: 1rem;
+}
+
+.top:has(.toggle:hover) {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.kind {
+	display: grid;
+	flex: none;
+	place-items: center;
+	align-self: start;
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-fill-secondary);
+	color: var(--semantic-color-icon-secondary);
+}
+
+.card[data-state="proposed"] .kind {
+	background: var(--semantic-color-background-fill-secondary-information);
+	color: var(--semantic-color-icon-information);
+}
+
+.about {
+	flex: 1 1 16rem;
+	gap: 0.25rem;
+}
+
+.name {
+	margin: 0;
+	font: var(--semantic-typography-heading-app-6);
+}
+
+.title {
+	overflow-wrap: anywhere;
+}
+
+.toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	margin: 0;
+	border: 0;
+	padding: 0;
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.toggle::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+}
+
+.toggle:focus-visible {
+	outline: none;
+}
+
+.toggle:focus-visible::after {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: -2px;
+	border-radius: var(--semantic-dimension-radius-large);
+}
+
+.toggle > svg {
+	flex: none;
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+	color: var(--semantic-color-icon-secondary);
+}
+
+.when,
+.last {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.125rem 0.75rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.next {
+	color: var(--semantic-color-text-secondary);
+}
+
+.summary {
+	color: var(--semantic-color-text-primary);
+}
+
+/* Above the toggle, which covers the card's head. */
+.actions {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex: none;
+	gap: 0.5rem;
+}
+
+.problem {
+	padding: 0 1rem 1rem;
+	color: var(--semantic-color-text-warning);
+}
+
+.status {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 0.25rem;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	white-space: nowrap;
+}
+
+.status svg {
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+}
+
+.status[data-status="ok"] {
+	color: var(--semantic-color-text-positive);
+}
+
+.status[data-status="failed"] {
+	color: var(--semantic-color-text-negative);
+}
+
+.details {
+	display: flex;
+	flex-direction: column;
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+
+.part {
+	gap: 0.75rem;
+	padding: 1rem;
+}
+
+.part + .part,
+.foot {
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+
+.action {
+	gap: 0.5rem;
+}
+
+.steps {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	margin: 0;
+	padding-inline-start: 1.25rem;
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+
+.steps > li::marker {
+	color: var(--semantic-color-text-secondary);
+}
+
+.args {
+	display: block;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-code-secondary);
+	white-space: pre-wrap;
+}
+
+.code {
+	margin: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	padding: 0.5rem 0.75rem;
+	max-block-size: 40vh;
+	overflow: auto;
+	background: var(--semantic-color-background-fill-secondary);
+	font: var(--semantic-typography-code-secondary);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.75rem 1rem;
+}
+
+.foot > p {
+	flex-basis: 100%;
+}
+
+.end {
+	margin-inline-start: auto;
+}
+
+.runs {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.run {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: start;
+	gap: 0.25rem 0.75rem;
+	padding-block: 0.625rem;
+}
+
+.run:first-child {
+	padding-block-start: 0;
+}
+
+.run + .run {
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+
+/* One width for every state, so the runs' texts line up. */
+.run > .status {
+	inline-size: 5.5rem;
+}
+
+.runText {
+	flex: 1 1 14rem;
+	gap: 0.125rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.output > summary {
+	inline-size: fit-content;
+	color: var(--semantic-color-text-link);
+	font: var(--semantic-typography-ui-secondary);
+	cursor: pointer;
+}
+
+.output > .code {
+	margin-block-start: 0.5rem;
+}
+
+.chip {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.chip[data-scheduler-chip="failed"] {
+	color: var(--semantic-color-icon-negative);
+}
+
+@container (max-width: 34rem) {
+	.actions {
+		inline-size: 100%;
+		padding-inline-start: 3.5rem;
+	}
+}

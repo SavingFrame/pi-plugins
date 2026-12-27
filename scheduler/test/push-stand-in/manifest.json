@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "archie.push",
+	"version": "0.1.0",
+	"title": "Push stand-in",
+	"description": "The Notifications item for the Scheduler's tests: it keeps what it was asked to send."
+}

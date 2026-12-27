@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "archie.agenda",
+	"version": "0.3.0",
+	"title": "Agenda",
+	"description": "A daily briefing from the mail and calendars of all your Google accounts: what's new, what you may have missed, what's coming up. Ask an agent about any of it, or open the Calendar and Mail pages. It never sends or deletes anything at Google.",
+	"requires": ["pi.secrets", "pi.auth", "pi.sessions", "pi.coding"]
+}

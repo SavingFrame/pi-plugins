@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "archie.scheduler",
+	"version": "0.2.0",
+	"title": "Scheduler",
+	"description": "Runs things later or again and again: Bash commands, actions of other plugins' items, messages to a session and new sessions. Agents set schedules up, an owner approves them on the Scheduler page, which shows what runs next and how each run went.",
+	"requires": ["pi.environments", "pi.sessions", "pi.coding"]
+}

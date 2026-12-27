@@ -1,0 +1,99 @@
+/* The page (limits-page.tsx) and the title bar's meter (limits-chip.tsx). Elanor's tokens only. */
+
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	inline-size: 100%;
+	max-inline-size: 40rem;
+	margin-inline: auto;
+	padding-block: var(--semantic-dimension-space-padding-large);
+}
+
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.account {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.account + .account {
+	padding-block-start: var(--semantic-dimension-space-padding-large);
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+
+.quiet,
+.problem {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.problem {
+	color: var(--semantic-color-icon-warning);
+}
+
+.rows {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-padding-large);
+}
+
+.limit {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.line {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	column-gap: var(--semantic-dimension-space-gap-medium);
+	font-variant-numeric: tabular-nums;
+}
+
+.level {
+	color: var(--semantic-color-icon-negative);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+[data-level="close"] .level {
+	color: var(--semantic-color-icon-warning);
+}
+
+.shares {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	margin: 0;
+	margin-block-start: var(--semantic-dimension-space-gap-medium);
+}
+
+.shares dd {
+	margin: 0;
+}
+
+.chip {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.chip[data-claude-limits-chip="close"] {
+	color: var(--semantic-color-icon-warning);
+}
+
+.chip:is([data-claude-limits-chip="critical"], [data-claude-limits-chip="reached"]) {
+	color: var(--semantic-color-icon-negative);
+}
+
+.chip[data-stale] {
+	opacity: 0.6;
+}

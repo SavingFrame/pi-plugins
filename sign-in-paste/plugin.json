@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "archie.signinpaste",
+	"version": "0.1.0",
+	"title": "Paste sign-in link",
+	"description": "Adds a box to the signed-out page where you paste a one-time sign-in link. An iOS Home Screen app keeps its own sign-in and can't open such a link itself.",
+	"requires": ["pi.sign-in"]
+}

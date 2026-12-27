@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "archie.claude-limits",
+	"version": "0.1.0",
+	"title": "Claude Limits",
+	"description": "Shows how much of your Claude subscription's 5-hour and weekly limits is used and when they reset, on a page of its own and as a small meter in the title bar. The numbers come from the Claude Code CLI installed on the server's machine, with its own sign-in."
+}

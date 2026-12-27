@@ -1,0 +1,59 @@
+/* The view (versions-page.tsx), the machines' field (machines-field.tsx) and the count (versions-chip.tsx). Elanor's tokens only. */
+
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-padding-large);
+	inline-size: 100%;
+	max-inline-size: 60rem;
+	margin-inline: auto;
+	padding-block: var(--semantic-dimension-space-padding-large);
+}
+
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.machine {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.quiet,
+.problem {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.problem {
+	color: var(--semantic-color-text-warning);
+}
+
+.field {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.stack {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	font-variant-numeric: tabular-nums;
+}
+
+.image {
+	overflow-wrap: anywhere;
+}
+
+.chip {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}

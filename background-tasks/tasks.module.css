@@ -1,0 +1,246 @@
+/* The tasks on the page: the list (pane and popover), a task's output, the chip above the composer. Elanor's tokens. */
+
+.pane {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-block-size: 0;
+	min-inline-size: 0;
+}
+
+.empty {
+	margin: auto;
+	max-inline-size: 26rem;
+	color: var(--semantic-color-text-secondary);
+	text-align: center;
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-block-size: 0;
+}
+
+.pane > .list {
+	overflow-y: auto;
+}
+
+.rows {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.groupHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-inline-start: var(--semantic-dimension-space-padding-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.groupHead > button {
+	color: inherit;
+	font: inherit;
+}
+
+.head > button:last-child {
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+/* A row's Stop or Remove steps back until pointed at. */
+.row > button:last-child {
+	color: var(--semantic-color-icon-secondary);
+}
+
+.row > button:last-child:hover {
+	color: var(--semantic-color-text-primary);
+}
+
+.row {
+	display: flex;
+	align-items: center;
+	border-radius: var(--semantic-dimension-radius-small);
+	padding-inline-end: var(--semantic-dimension-space-padding-x-small);
+}
+
+.row:hover,
+.row:focus-within {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+/* The icon, the name and how it stands on one line, the last line it printed under them. */
+.open {
+	display: grid;
+	flex: 1;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: var(--semantic-dimension-space-gap-small);
+	row-gap: var(--semantic-dimension-space-gap-xx-small);
+	min-inline-size: 0;
+	margin: 0;
+	border: 0;
+	border-radius: inherit;
+	padding: var(--semantic-dimension-space-padding-small);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: start;
+	cursor: pointer;
+}
+
+.open:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+}
+
+.icon {
+	display: inline-flex;
+	justify-content: center;
+	inline-size: var(--semantic-dimension-size-icon);
+	color: var(--semantic-color-icon-secondary);
+}
+
+.icon svg {
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+}
+
+.icon:is([data-state="failed"], [data-state="lost"]) {
+	color: var(--semantic-color-icon-negative);
+}
+
+.name {
+	overflow: hidden;
+	font-weight: var(--semantic-font-weight-ui-selected);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.state {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.state:is([data-state="failed"], [data-state="lost"]),
+.failed {
+	color: var(--semantic-color-text-negative);
+}
+
+.line {
+	grid-column: 2 / -1;
+	overflow: hidden;
+	color: var(--semantic-color-text-secondary);
+	font-family: monospace;
+	font-size: 0.75rem;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.head {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.head .name {
+	flex: 1;
+}
+
+/* The prompt sign, the command, its copy button; under a long one, its toggle. */
+.command {
+	display: grid;
+	flex: none;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: start;
+	column-gap: var(--semantic-dimension-space-gap-small);
+	padding-inline-start: var(--semantic-dimension-space-padding-small);
+	font-family: monospace;
+	font-size: 0.75rem;
+	line-height: 1.5;
+}
+
+/* Margins, not padding: a cut command would show the next line's top in its padding. */
+.sign,
+.commandText {
+	margin-block: var(--semantic-dimension-space-padding-x-small);
+}
+
+.sign {
+	color: var(--semantic-color-text-secondary);
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.commandText {
+	overflow: hidden;
+	max-block-size: 4lh;
+	font: inherit;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.commandText[data-open] {
+	max-block-size: 40vh;
+	overflow-y: auto;
+}
+
+.command > .more {
+	grid-column: 2;
+	justify-self: start;
+	padding-inline: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.output {
+	flex: 1;
+	margin: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	padding: var(--semantic-dimension-space-padding-small);
+	min-block-size: 0;
+	overflow: auto;
+	background: var(--semantic-color-background-fill-secondary);
+	font-size: 0.75rem;
+	line-height: 1.5;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* The chip's place in the row above the composer; alone there, it starts where the composer's field does. */
+.dock {
+	display: flex;
+	min-inline-size: 0;
+}
+
+.dock[data-subagents-bar] {
+	margin-inline-start: calc(-1 * var(--transcript-composer-hang-inset, 0px));
+}
+
+.dock .chip {
+	max-inline-size: 100%;
+	border-radius: var(--semantic-dimension-radius-small);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.popover {
+	gap: var(--semantic-dimension-space-gap-small);
+	inline-size: min(32rem, var(--available-width));
+	max-block-size: min(24rem, var(--available-height));
+	overflow-y: auto;
+}
+
+.popoverTitle {
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	font: var(--semantic-typography-ui-label);
+}

@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "archie.session-titles",
+	"version": "0.1.0",
+	"title": "Session Titles",
+	"description": "Names a new session from its first message with a model you choose, such as a small, cheap one. Set it for the whole Pi and override it in a project."
+}

@@ -1,0 +1,304 @@
+/* The dashboard and the Chat page. Colors come from `data-color` (calendar.module.css). */
+
+.scroll {
+	container-type: inline-size;
+	inline-size: 100%;
+}
+
+.page,
+.chat {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	box-sizing: border-box;
+	inline-size: 100%;
+	margin-inline: auto;
+	padding: 2rem 1.25rem 3rem;
+}
+
+.page {
+	max-inline-size: 72rem;
+}
+
+.chat {
+	gap: 1.5rem;
+	max-inline-size: 48rem;
+}
+
+.head,
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+}
+
+.head {
+	justify-content: space-between;
+}
+
+.link {
+	color: var(--semantic-color-text-link);
+	font: var(--semantic-typography-ui-secondary);
+	text-decoration: none;
+}
+
+.link:hover {
+	text-decoration: underline;
+}
+
+.quiet {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+
+.label {
+	margin: 0 0 0.75rem;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-label);
+}
+
+.headline {
+	max-inline-size: 44rem;
+	margin: 0;
+	font: var(--semantic-typography-ui-primary);
+	font-size: 1.25rem;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.grid {
+	display: grid;
+	gap: 1.5rem;
+	margin-block-start: 1rem;
+}
+
+.column {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	min-inline-size: 0;
+}
+
+.cards,
+.list,
+.recent {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cards {
+	gap: 0.75rem;
+}
+
+.card,
+.panel {
+	box-sizing: border-box;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-large);
+	background: color-mix(in srgb, var(--semantic-color-background-fill-secondary) 60%, transparent);
+}
+
+.panel {
+	padding: 1rem;
+}
+
+.card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 1rem 1rem 0.5rem;
+}
+
+.card:not([data-plain]):hover {
+	border-color: var(--semantic-color-border-primary);
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+.cardTitle {
+	margin: 0;
+	border: 0;
+	padding: 0;
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	font-weight: 600;
+	overflow-wrap: anywhere;
+	text-align: start;
+}
+
+/* The whole card is the title's press; what stands above it has a press of its own. */
+button.cardTitle {
+	cursor: pointer;
+}
+
+button.cardTitle::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+button.cardTitle:focus-visible {
+	outline: none;
+}
+
+button.cardTitle:focus-visible::after,
+.item:focus-visible,
+.recentRow:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 1px;
+}
+
+.cardText {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-primary);
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.missed {
+	color: #c99a06;
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.cardFoot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	min-block-size: 2rem;
+}
+
+.cardActions {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+}
+
+/* Quiet until pointed at. With no pointer they are in the sheet the card opens, if it opens one. */
+@media (hover: hover) {
+	.cardActions {
+		opacity: 0;
+	}
+
+	.card:hover .cardActions,
+	.card:focus-within .cardActions {
+		opacity: 1;
+	}
+}
+
+@media (hover: none) {
+	.card:not([data-plain]) .cardActions {
+		display: none;
+	}
+}
+
+.others {
+	margin-block-start: 0.5rem;
+}
+
+.list {
+	gap: 0.25rem;
+	margin-inline: -0.5rem;
+}
+
+.item,
+.recentRow {
+	box-sizing: border-box;
+	inline-size: 100%;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-medium);
+	padding: 0.375rem 0.5rem;
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	text-align: start;
+	cursor: pointer;
+}
+
+.item {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	overflow-wrap: anywhere;
+}
+
+.item[data-event] {
+	border-inline-start: 3px solid var(--color);
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+}
+
+.item:hover,
+.recentRow:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.join {
+	display: inline-block;
+	padding: 0.25rem 0.5rem;
+	color: var(--semantic-color-text-link);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.recentRow {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	text-decoration: none;
+}
+
+.recent {
+	margin-inline: -0.5rem;
+}
+
+.recentName {
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.recentRow .quiet {
+	flex: none;
+}
+
+.sheet p {
+	margin: 0;
+	font: var(--semantic-typography-ui-primary);
+	overflow-wrap: anywhere;
+}
+
+.more {
+	display: block;
+	color: var(--semantic-color-text-secondary);
+}
+
+.sheet {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	min-inline-size: 0;
+}
+
+@container (width >= 52rem) {
+	.grid {
+		grid-template-columns: minmax(0, 1fr) 20rem;
+		align-items: start;
+	}
+
+	/* Level with the cards, which stand below their heading. */
+	.column:last-child {
+		padding-block-start: 2.25rem;
+	}
+}

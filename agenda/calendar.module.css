@@ -1,0 +1,399 @@
+/* The Calendar page and its sheets. Elanor's tokens, and the account colors (`COLORS` of them, contract.ts). */
+
+.scroll {
+	container-type: inline-size;
+	inline-size: 100%;
+}
+
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	box-sizing: border-box;
+	inline-size: 100%;
+	max-inline-size: 80rem;
+	margin-inline: auto;
+	padding: 1.5rem 1rem 3rem;
+}
+
+.head,
+.tools,
+.signIn,
+.links,
+.problem {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.head {
+	justify-content: space-between;
+}
+
+.quiet,
+.description {
+	margin: 0;
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+
+.quiet {
+	color: var(--semantic-color-text-secondary);
+}
+
+.description {
+	white-space: pre-wrap;
+}
+
+.label {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-label);
+}
+
+.label[aria-current] {
+	color: var(--semantic-color-text-link);
+}
+
+.link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	color: var(--semantic-color-text-link);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.hidden {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.setup,
+.form,
+.sheet,
+.account {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	min-inline-size: 0;
+}
+
+.setup {
+	max-inline-size: 36rem;
+}
+
+.sheet {
+	gap: 1.25rem;
+}
+
+.account + .account {
+	padding-block-start: 1.25rem;
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+
+.address {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font: var(--semantic-typography-code-secondary);
+	overflow-wrap: anywhere;
+}
+
+/* An account's color, wherever its events, swatches or rows are. */
+[data-color="0"] {
+	--color: #3b82f6;
+}
+[data-color="1"] {
+	--color: #f97316;
+}
+[data-color="2"] {
+	--color: #22a06b;
+}
+[data-color="3"] {
+	--color: #a855f7;
+}
+[data-color="4"] {
+	--color: #e5484d;
+}
+[data-color="5"] {
+	--color: #0ea5b7;
+}
+[data-color="6"] {
+	--color: #c99a06;
+}
+[data-color="7"] {
+	--color: #db2777;
+}
+
+.colors {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0;
+	border: 0;
+	padding: 0;
+}
+
+.swatch {
+	inline-size: 1.75rem;
+	block-size: 1.75rem;
+	border: 3px solid var(--semantic-color-background-canvas);
+	border-radius: 50%;
+	background: var(--color);
+	cursor: pointer;
+}
+
+.swatch[aria-pressed="true"] {
+	outline: 2px solid var(--color);
+}
+
+.event {
+	display: flex;
+	gap: 0.375rem;
+	box-sizing: border-box;
+	min-inline-size: 0;
+	border: 0;
+	border-inline-start: 3px solid var(--color);
+	border-radius: var(--semantic-dimension-radius-small);
+	padding: 0.125rem 0.375rem;
+	background: color-mix(in srgb, var(--color) 14%, var(--semantic-color-background-canvas));
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-tertiary);
+	text-align: start;
+	cursor: pointer;
+}
+
+.event[data-solid] {
+	background: color-mix(in srgb, var(--color) 32%, var(--semantic-color-background-canvas));
+}
+
+.event:hover {
+	background: color-mix(in srgb, var(--color) 40%, var(--semantic-color-background-canvas));
+}
+
+.event[data-tentative] {
+	border-inline-start-style: dashed;
+}
+
+.event[data-past] {
+	opacity: 0.65;
+}
+
+.event:focus-visible,
+.number:focus-visible,
+.more:focus-visible,
+.swatch:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 1px;
+}
+
+.time {
+	flex: none;
+	color: var(--semantic-color-text-secondary);
+	font-variant-numeric: tabular-nums;
+}
+
+.name {
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.event[data-answer="no"] .name {
+	text-decoration: line-through;
+}
+
+.line {
+	inline-size: 100%;
+	white-space: nowrap;
+}
+
+.month {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+	border-inline-start: 1px solid var(--semantic-color-border-secondary);
+}
+
+.weekday,
+.cell {
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+	border-inline-end: 1px solid var(--semantic-color-border-secondary);
+}
+
+.weekday {
+	padding: 0.25rem 0.5rem;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.cell {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	min-block-size: 7rem;
+	padding: 0.25rem;
+}
+
+.cell[data-other] {
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+.number,
+.more {
+	align-self: start;
+	border: 0;
+	border-radius: 1rem;
+	padding: 0.125rem 0.5rem;
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	cursor: pointer;
+}
+
+.number[aria-current] {
+	background: var(--semantic-color-text-primary);
+	color: var(--semantic-color-background-canvas);
+}
+
+.weekScroll {
+	overflow-x: auto;
+}
+
+.week {
+	min-inline-size: 44rem;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+.weekHead,
+.hours {
+	display: grid;
+	grid-template-columns: 4rem repeat(7, minmax(0, 1fr));
+	scrollbar-gutter: stable;
+}
+
+.weekHead {
+	overflow: hidden;
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+}
+
+.weekDay {
+	padding: 0.375rem 0.5rem;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.weekDay[aria-current] {
+	color: var(--semantic-color-text-link);
+}
+
+.whole {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	min-inline-size: 0;
+	padding: 0.125rem;
+}
+
+.hours {
+	max-block-size: 70vh;
+	overflow-y: auto;
+}
+
+.hourColumn,
+.column {
+	position: relative;
+	block-size: 72rem;
+}
+
+.hour {
+	padding-inline-end: 0.5rem;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	text-align: end;
+}
+
+.hourColumn .hour {
+	display: block;
+	block-size: 3rem;
+	transform: translateY(-0.5rem);
+}
+
+.column {
+	border-inline-start: 1px solid var(--semantic-color-border-secondary);
+	background: repeating-linear-gradient(to bottom, var(--semantic-color-border-secondary) 0 1px, transparent 1px 3rem);
+}
+
+.block {
+	position: absolute;
+	flex-direction: column;
+	gap: 0;
+	overflow: hidden;
+	border-block-end: 1px solid var(--semantic-color-background-canvas);
+}
+
+.now {
+	position: absolute;
+	inset-inline: 0;
+	border-block-start: 2px solid var(--semantic-color-text-negative);
+	pointer-events: none;
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	max-inline-size: 48rem;
+}
+
+.listDay {
+	display: flex;
+	flex-direction: column;
+	gap: 0.375rem;
+}
+
+.row {
+	inline-size: 100%;
+	padding: 0.625rem 0.75rem;
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.row .time {
+	inline-size: 9rem;
+}
+
+.guests {
+	margin: 0.5rem 0 0;
+	padding: 0;
+	list-style: none;
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.guests li {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block: 0.25rem;
+	overflow-wrap: anywhere;
+}
+
+/* A narrow month: times leave room for the titles. */
+@container (width < 48rem) {
+	.month .time {
+		display: none;
+	}
+
+	.cell {
+		min-block-size: 5rem;
+		padding: 0.125rem;
+	}
+
+	.row .time {
+		inline-size: 7.5rem;
+	}
+}
