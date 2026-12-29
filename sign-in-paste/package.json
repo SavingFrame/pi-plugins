@@ -1,16 +1,26 @@
 {
 	"name": "archie-sign-in-paste",
 	"version": "0.1.0",
+	"description": "Adds a box to the signed-out page where you paste a one-time sign-in link. An iOS Home Screen app keeps its own sign-in and can't open such a link itself.",
+	"keywords": [
+		"pi-roam-plugin"
+	],
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/SavingFrame/pi-plugins.git",
+		"directory": "sign-in-paste"
+	},
 	"type": "module",
 	"engines": {
 		"node": ">=26.15.1"
 	},
 	"peerDependencies": {
-		"@earendil-works/pi-roam": "^1.10.0"
+		"@earendil-works/pi-roam": "^1.12.0"
 	},
 	"devDependencies": {
-		"@earendil-works/pi-roam": "1.11.0",
 		"@biomejs/biome": "2.3.5",
+		"@earendil-works/pi-roam": "1.12.0",
 		"@types/node": "22.19.19",
 		"jsdom": "31.0.1",
 		"typescript": "7.1.1-rc"
