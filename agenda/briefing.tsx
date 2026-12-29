@@ -13,7 +13,7 @@ import {
 	useMessages,
 	useThings,
 } from "@earendil-works/pi-roam/v1/web";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { askNext } from "./asking.ts";
 import type { EventRef, Shown, ShownLine } from "./briefing-contract.ts";
 import { type CalendarEvent, ChatPageKind } from "./contract.ts";
@@ -71,13 +71,26 @@ export function Cards({
 				: "";
 	const lines = shown.lines.filter(({ section }) => section !== "soon");
 	const colors = new Map(agenda.data.accounts.map((one) => [one.account, one.color]));
+	const cards = useRef<HTMLUListElement>(null);
+	const dropped = useRef<{ readonly line: string; readonly at: number }>(undefined);
+	// A dropped card takes the focus with it: on to the card in its place, unless the person moved it.
+	useEffect(() => {
+		const was = dropped.current;
+		if (was === undefined || action.pending) return;
+		if (action.error === undefined && shown.lines.some(({ line }) => line === was.line)) return;
+		dropped.current = undefined;
+		const at = document.activeElement;
+		if (action.error !== undefined || (at !== null && !at.contains(cards.current))) return;
+		const all = cards.current?.querySelectorAll<HTMLElement>("[data-agenda-dismiss]") ?? [];
+		all[Math.min(was.at, all.length - 1)]?.focus();
+	}, [shown, action.pending, action.error]);
 	return (
 		<section data-agenda-cards>
 			<h2 className={styles.label}>{t("worthLook")}</h2>
 			<ErrorLine text={action.error} />
 			{lines.length === 0 && <p className={styles.quiet}>{t("allGone")}</p>}
-			<ul className={styles.cards}>
-				{lines.map((line) => (
+			<ul className={styles.cards} ref={cards}>
+				{lines.map((line, at) => (
 					<li
 						className={styles.card}
 						data-agenda-card={line.section}
@@ -111,9 +124,13 @@ export function Cards({
 								)}
 								<IconButton
 									aria-label={t("dismissLine", nameOf(line))}
+									data-agenda-dismiss
 									density="default"
 									disabled={action.pending}
-									onClick={() => action.run((ctx) => held.plain.dismiss({ line: line.line }, ctx))}
+									onClick={() => {
+										dropped.current = { line: line.line, at };
+										action.run((ctx) => held.plain.dismiss({ line: line.line }, ctx));
+									}}
 									title={t("dismiss")}
 								>
 									<CloseIcon />
@@ -222,8 +239,13 @@ export function Source({
 /** Apart, so that only an opened mail holds the mailboxes. */
 function Mail(props: { readonly email: string; readonly thread: Thread; readonly onClose: () => void }) {
 	const mail = useMail();
+	const { t } = useMessages(messages);
 	if (mail.kind === "failed") return <ErrorLine text={mail.error} />;
-	return mail.kind === "ready" ? <ThreadView {...props} held={mail.held} /> : null;
+	return mail.kind === "ready" ? (
+		<ThreadView {...props} held={mail.held} />
+	) : (
+		<p className={styles.quiet}>{t("loading")}</p>
+	);
 }
 
 function Actions({

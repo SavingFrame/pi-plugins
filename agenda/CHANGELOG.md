@@ -1,4 +1,4 @@
-## [Unreleased]
+## [0.4.0]
 
 ### Added
 
@@ -14,6 +14,14 @@
   the free time, the list of mail to do, the composer and the sessions.
 - The Mail check item's `check` is now `write`: it has the briefing written. Schedules that called `check` pause.
 - Its rules start anew: the ones for marking mail don't fit a briefing.
+- Remove account asks in a popover, as elsewhere in Pi.
+- Dropping a line of the briefing moves the keyboard focus to the next one.
+
+### Fixed
+
+- Today and the calendar's list no longer call days free while their events load or can't be read.
+- The inbox, the briefing, its rules and a mail opened from it say that they load instead of staying blank.
+- "You may have missed this" is readable on a light page, and the Accounts sheet's line is no longer cut off.
 
 ### Removed
 

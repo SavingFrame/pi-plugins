@@ -1,6 +1,7 @@
 // The accounts: each with its color, its calendars to show or hide, and its way out; and the OAuth client.
 import { Button, Heading } from "@earendil-works/elanor-react";
 import {
+	ConfirmPopover,
 	ErrorLine,
 	GroupIcon,
 	RowList,
@@ -46,7 +47,6 @@ export function AccountsSheet({ held, onClose }: { readonly held: HeldAgenda; re
 function OneAccount({ account: row, held }: { readonly account: Account; readonly held: HeldAgenda }) {
 	const { t } = useMessages(messages);
 	const action = useAction(held);
-	const [removing, setRemoving] = useState(false);
 	const { account, email, color, syncedAt } = row;
 	const calendars = (useCalendars() ?? []).filter((one) => one.account === account);
 	return (
@@ -92,27 +92,21 @@ function OneAccount({ account: row, held }: { readonly account: Account; readonl
 			</RowList>
 			<MailAccess account={account} agenda={held} email={email} />
 			<ErrorLine text={action.error} />
-			{removing ? (
-				<div className={styles.signIn}>
-					<span className={styles.quiet}>{t("removeText")}</span>
-					<Button
-						onClick={() => action.run((ctx) => held.plain.remove({ account }, ctx))}
-						pending={action.pending}
-						semantic="negative"
-					>
-						{t("removeAccount")}
-					</Button>
-					<Button hierarchy="tertiary" onClick={() => setRemoving(false)}>
-						{t("cancel")}
-					</Button>
-				</div>
-			) : (
-				<div>
-					<Button hierarchy="tertiary" onClick={() => setRemoving(true)} semantic="negative">
-						{t("removeAccount")}
-					</Button>
-				</div>
-			)}
+			<div>
+				<ConfirmPopover
+					act={t("removeAccount")}
+					onConfirm={async (ctx) => {
+						await held.plain.remove({ account }, ctx);
+					}}
+					text={t("removeText")}
+					title={t("removeAsk", email)}
+					trigger={
+						<Button hierarchy="tertiary" semantic="negative">
+							{t("removeAccount")}
+						</Button>
+					}
+				/>
+			</div>
 		</section>
 	);
 }

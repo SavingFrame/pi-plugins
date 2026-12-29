@@ -17,7 +17,7 @@ export function Today({
 }) {
 	const { t } = useMessages(messages);
 	const today = dayAt(now);
-	const { events, partial, error } = useEvents(agenda, today, today);
+	const { events, partial, loaded, error } = useEvents(agenda, today, today);
 	const colors = new Map(agenda.data.accounts.map(({ account, color }) => [account, color]));
 	const all = eventsOn(today, events).filter(({ answer }) => answer !== "no");
 	const left = all.filter((event) => timesOf(event).end > now);
@@ -27,7 +27,10 @@ export function Today({
 			<h2 className={styles.label}>{t("today")}</h2>
 			<ErrorLine text={error} />
 			{partial && <p className={styles.quiet}>{t("partial")}</p>}
-			{left.length === 0 && <p className={styles.quiet}>{t(all.length === 0 ? "todayClear" : "todayDone")}</p>}
+			{!loaded && error === undefined && left.length === 0 && <p className={styles.quiet}>{t("loading")}</p>}
+			{loaded && left.length === 0 && (
+				<p className={styles.quiet}>{t(all.length === 0 ? "todayClear" : "todayDone")}</p>
+			)}
 			<ul className={styles.list}>
 				{left.map((event) => (
 					<li key={`${event.account} ${event.calendar} ${event.event}`}>

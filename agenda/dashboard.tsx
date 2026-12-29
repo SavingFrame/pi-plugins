@@ -12,6 +12,7 @@ import {
 	useThings,
 	type WorkspaceViewProps,
 } from "@earendil-works/pi-roam/v1/web";
+import { WorkingMark } from "@earendil-works/pi-roam/v1/web/transcript";
 import { useState } from "react";
 import { Cards, eventOf, type Opened, Soon, Source } from "./briefing.tsx";
 import { type Checked, Runs, type Shown } from "./briefing-contract.ts";
@@ -108,10 +109,12 @@ function Day({ agenda, held, now, rows, workspace }: DayProps) {
 					writable={state !== "writing" && !action.pending}
 				/>
 			</header>
+			{value === undefined && error === undefined && <p className={styles.quiet}>{t("loading")}</p>}
 			{value && <p className={styles.headline}>{value.headline}</p>}
 			{value === null && state !== "writing" && <p className={styles.headline}>{t("noBriefing")}</p>}
 			{state !== undefined && (
-				<output className={styles.quiet}>
+				<output className={`${styles.quiet} ${styles.state}`}>
+					{state === "writing" && <WorkingMark working />}
 					{t(state === "writing" ? "writing" : state === "left" ? "briefingLate" : "briefingOff")}
 				</output>
 			)}

@@ -192,14 +192,25 @@ export function WeekView({ days, events, now, ...rest }: ViewProps) {
 	);
 }
 
-export function ListView({ days, events, now, ...rest }: ViewProps) {
+export function ListView({
+	days,
+	events,
+	now,
+	loaded,
+	failed,
+	...rest
+}: ViewProps & { readonly loaded: boolean; readonly failed: boolean }) {
 	const { t } = useMessages(messages);
 	const today = dayAt(now);
 	const filled = days.flatMap((day) => {
 		const on = eventsOn(day, events);
 		return on.length === 0 ? [] : [{ day, on }];
 	});
-	if (filled.length === 0) return <p className={styles.quiet}>{t("nothing")}</p>;
+	if (filled.length === 0) {
+		// Failed, the page says why.
+		if (!loaded && failed) return null;
+		return <p className={styles.quiet}>{t(loaded ? "nothing" : "loading")}</p>;
+	}
 	return (
 		<div className={styles.list}>
 			{filled.map(({ day, on }) => (

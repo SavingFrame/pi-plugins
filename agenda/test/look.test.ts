@@ -142,6 +142,10 @@ it("tells the day, and starts a chat about a line that can read the briefing", {
 		assert.equal(await browser.evaluate("document.querySelectorAll('[data-agenda-soon] li').length"), 2);
 		await pause(700);
 		await shot("dashboard");
+		await browser.colorScheme("light");
+		await pause(500);
+		await shot("dashboard-light");
+		await browser.colorScheme("dark");
 		await browser.size(PHONE);
 		await pause(700);
 		await shot("phone");
@@ -164,6 +168,34 @@ it("tells the day, and starts a chat about a line that can read the briefing", {
 		await p.open(`/w/${things.pi}/${place}`);
 		const chat =
 			"[...document.querySelectorAll('[data-agenda-dashboard] nav a')].find((one) => one.textContent === 'Chat')";
+		const both = async (name: string) => {
+			for (const scheme of ["light", "dark"] as const) {
+				await browser.colorScheme(scheme);
+				await pause(500);
+				await shot(`${name}-${scheme}`);
+			}
+			await browser.size(PHONE);
+			await pause(500);
+			await shot(`${name}-phone`);
+			await browser.size(DESKTOP);
+		};
+		for (const [name, ready] of [
+			["Mail", "[data-agenda-inbox] button"],
+			["Calendar", "[data-agenda-event]"],
+		] as const) {
+			const link = chat.replace("'Chat'", `'${name}'`);
+			await browser.wait(`${link} !== undefined`);
+			await browser.evaluate(`${link}.click()`);
+			await browser.wait(`document.querySelector('${ready}') !== null`);
+			await both(name.toLowerCase());
+			if (name === "Calendar") {
+				await browser.click("[data-agenda-accounts]");
+				await browser.wait("document.querySelector('[data-agenda-account]') !== null");
+				await pause(500);
+				await both("accounts");
+			}
+			await p.open(`/w/${things.pi}/${place}`);
+		}
 		await browser.wait(`${chat} !== undefined`);
 		await browser.evaluate(`${chat}.click()`);
 		await browser.wait("document.querySelector('[data-agenda-chat] li') !== null");

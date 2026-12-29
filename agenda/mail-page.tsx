@@ -224,6 +224,7 @@ function Threads(list: ListProps) {
 	return (
 		<section className={styles.box} data-agenda-inbox>
 			<ErrorLine text={error} />
+			{value === undefined && error === undefined && <p className={calendar.quiet}>{t("loading")}</p>}
 			{value?.threads.length === 0 && <p className={calendar.quiet}>{t("noMailHere")}</p>}
 			{value?.threads.map((thread) => (
 				<ThreadRow {...list} key={`${thread.account} ${thread.thread}`} thread={thread} />

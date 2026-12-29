@@ -36,7 +36,9 @@ function SettingsForm({ held }: { readonly held: HeldBriefings }) {
 	const [saved, setSaved] = useState(0);
 	const [rules, setRules] = useState<string>();
 	const { value, error } = useSettings(held, saved);
-	if (value === undefined) return <ErrorLine text={error} />;
+	if (value === undefined) {
+		return error === undefined ? <p className={styles.quiet}>{t("loading")}</p> : <ErrorLine text={error} />;
+	}
 	const save = (next: string) =>
 		action.run(async (ctx) => {
 			await held.plain.setSettings({ rules: next }, ctx);

@@ -77,7 +77,7 @@ function Calendar({ held }: { readonly held: HeldAgenda }) {
 	const days = useMemo(() => daysOf(view, at, firstDayOf(navigator.language)), [view, at]);
 	const first = days[0] ?? at;
 	const last = days.at(-1) ?? at;
-	const { events, partial, error } = useEvents(held, first, last);
+	const { events, partial, loaded, error } = useEvents(held, first, last);
 	const colors = new Map(held.data.accounts.map(({ account, color }) => [account, color]));
 	const show = (next: View) => {
 		localStorage.setItem(KEPT, next);
@@ -156,7 +156,7 @@ function Calendar({ held }: { readonly held: HeldAgenda }) {
 			) : view === "week" ? (
 				<WeekView {...shared} />
 			) : (
-				<ListView {...shared} />
+				<ListView {...shared} failed={error !== undefined} loaded={loaded} />
 			)}
 			{sheet.isOpen(ACCOUNTS) && <AccountsSheet held={held} onClose={() => sheet.close()} />}
 			{sheet.isOpen(EVENT) && opened !== undefined && (

@@ -56,14 +56,19 @@ export function useSyncing(): boolean {
 	return hold.kind === "ready" && hold.held.data.syncing;
 }
 
-const NONE = { events: [] as readonly CalendarEvent[], partial: false };
+type Found = { readonly events: readonly CalendarEvent[]; readonly partial: boolean; readonly days: string };
+const NONE: Found = { events: [], partial: false, days: "" };
 
-/** The events of the days from `first` to `last`, asked again when they change; the ones before stay meanwhile. */
+/**
+ * The events of the days from `first` to `last`, asked again when they change; the ones before stay meanwhile. Until
+ * `loaded`, none on a day doesn't mean the day is free.
+ */
 export function useEvents(held: HeldAgenda, first: number, last: number) {
 	const { plain } = held;
 	const changes = useHeld(Agenda, {}, REVISION);
 	const revision = changes.kind === "ready" ? changes.held.data.revision : undefined;
-	const [found, setFound] = useState<{ events: readonly CalendarEvent[]; partial: boolean }>(NONE);
+	const [found, setFound] = useState(NONE);
+	const days = `${first} ${last}`;
 	const [error, setError] = useState<string>();
 	// biome-ignore lint/correctness/useExhaustiveDependencies: `revision` says when to ask anew.
 	useEffect(() => {
@@ -74,7 +79,7 @@ export function useEvents(held: HeldAgenda, first: number, last: number) {
 		plain.events(range, withAbortSignal(ended.signal, BACKGROUND_CONTEXT)).then(
 			(answer) => {
 				if (ended.signal.aborted) return;
-				setFound(answer);
+				setFound({ ...answer, days });
 				setError(undefined);
 			},
 			(failure: unknown) => {
@@ -83,7 +88,7 @@ export function useEvents(held: HeldAgenda, first: number, last: number) {
 		);
 		return () => ended.abort();
 	}, [first, last, revision]);
-	return { ...found, error };
+	return { events: found.events, partial: found.partial, loaded: found.days === days, error };
 }
 
 /** The time now, moving twice a minute. */
