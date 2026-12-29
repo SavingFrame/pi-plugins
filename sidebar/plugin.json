@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "archie.sidebar",
+	"version": "0.1.5",
+	"title": "Sidebar",
+	"description": "A sidebar that puts active sessions first, then projects with their latest chats, then apps.",
+	"requires": ["pi.coding", "pi.sessions"]
+}

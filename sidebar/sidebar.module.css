@@ -1,0 +1,219 @@
+/* The sidebar on the coding app's grid: its `--rail-*` insets come from the app's frame, and its rows indent by
+ * `--rail-depth` steps. Its class names are private, so its parts are found by their data attributes and order. */
+.rail {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	padding-inline: var(--rail-inset, 0px);
+	--rail-step: calc(var(--semantic-dimension-size-icon) + var(--semantic-dimension-space-control-gap-large));
+	--rail-group-gap: calc(var(--semantic-dimension-space-gap-small) + var(--semantic-dimension-space-gap-x-small));
+}
+
+.rail :is(ul, nav) {
+	gap: 0;
+}
+
+.browse {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.browse:empty {
+	display: none;
+}
+
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.title {
+	padding-inline: var(--rail-row-start) var(--rail-row-end);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.actions {
+	gap: 0;
+	--semantic-color-background-fill-ghost-hover: var(--semantic-color-background-fill-ghost-neutral-hover);
+	--semantic-color-background-fill-ghost-active: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.actions [data-icon-start] {
+	justify-content: flex-start;
+	gap: var(--semantic-dimension-space-control-gap-large);
+	min-inline-size: 0;
+	padding-inline-start: var(--rail-row-start);
+	color: var(--semantic-color-text-secondary);
+}
+
+.actions :is([data-icon-start], [data-icon-button]) svg {
+	color: var(--semantic-color-icon-secondary);
+}
+
+.new {
+	gap: 0;
+	padding-inline-end: var(--rail-row-end);
+}
+
+.new .newButton {
+	flex: 1;
+}
+
+.more {
+	justify-content: flex-start;
+	padding-inline-start: calc(var(--rail-row-start) + var(--rail-depth, 0) * var(--rail-step));
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.note {
+	display: block;
+	padding-block: var(--semantic-dimension-space-gap-x-small);
+	padding-inline: calc(var(--rail-row-start) + var(--rail-depth, 0) * var(--rail-step)) var(--rail-row-end);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+/* A project's badge, also as its row's icon. */
+.badge,
+.emoji {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	font-size: 0.625rem;
+	line-height: 1;
+}
+
+.badge {
+	border-radius: var(--semantic-dimension-radius-small);
+	background: oklch(65% 0.15 var(--project-hue) / 22%);
+	color: light-dark(oklch(45% 0.15 var(--project-hue)), oklch(80% 0.13 var(--project-hue)));
+	font-weight: 700;
+}
+
+.emoji {
+	font-size: 1rem;
+}
+
+/* A project's row: the app's own, then its "+". The fill is the whole row's. */
+.placeRow {
+	display: flex;
+	align-items: center;
+	padding-inline-end: var(--rail-row-end);
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.placeRow:has([data-active]) {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.placeMain {
+	flex: 1;
+	min-inline-size: 0;
+	--semantic-color-background-fill-ghost-neutral-hover: transparent;
+	--semantic-color-background-fill-ghost-neutral-active: transparent;
+}
+
+.placeMain [data-coding-row-name] {
+	font-weight: 600;
+}
+
+.placeRow[data-quiet]:not(:hover, :focus-within) {
+	opacity: 0.6;
+}
+
+.newChat {
+	flex: none;
+	color: var(--semantic-color-icon-secondary);
+}
+
+/* An active session's row: the app's own line with a second one below, its link stretched over both. */
+.activeRow {
+	position: relative;
+	padding-block-end: var(--semantic-dimension-space-gap-x-small);
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.activeRow:has([data-active]) {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.activeRow > :first-child {
+	position: static;
+	background: transparent;
+}
+
+.about {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding-inline: var(--rail-row-start) var(--rail-row-end);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.project {
+	flex: 1;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.state {
+	flex: none;
+	color: var(--semantic-color-text-information);
+}
+
+.state[data-state="asks"] {
+	color: var(--semantic-color-text-on-secondary-fill-warning);
+}
+
+.state[data-state="failed"] {
+	color: var(--semantic-color-text-negative);
+}
+
+.state[data-state="unread"] {
+	color: var(--semantic-color-text-positive);
+}
+
+@media (hover: hover) {
+	:is(.placeRow, .activeRow):hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+/* Without hover the app shows a fold's arrow in place of its icon, which would take the badges away on a phone. */
+@media (hover: none) {
+	.placeMain [data-coding-fold] > :first-child {
+		display: inline-flex;
+	}
+
+	.placeMain [data-coding-fold] > :last-child {
+		display: none;
+	}
+}
+
+@media (width < 48rem) {
+	.actions [data-icon-start],
+	.more {
+		min-block-size: var(--semantic-dimension-size-large);
+	}
+
+	.newChat {
+		min-block-size: var(--semantic-dimension-size-large);
+		min-inline-size: var(--semantic-dimension-size-large);
+	}
+}
+
+/* The phone's drawer opened by the swipe from the edge (`use-edge-swipe.ts`): no focus ring around all of it. */
+[data-coding-drawer-kept][data-sidebar-swiped]:focus-visible {
+	outline: none;
+	box-shadow: none;
+}
