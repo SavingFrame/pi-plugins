@@ -1,6 +1,16 @@
 {
 	"name": "archie-push",
 	"version": "0.2.0",
+	"description": "Sends a push notification to your devices when an agent answered and you haven't read it. Each device turns it on under Your settings, Notifications.",
+	"keywords": [
+		"pi-roam-plugin"
+	],
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/SavingFrame/pi-plugins.git",
+		"directory": "push"
+	},
 	"type": "module",
 	"exports": {
 		"./contract": "./contract.ts"
@@ -9,11 +19,11 @@
 		"node": ">=26.15.1"
 	},
 	"peerDependencies": {
-		"@earendil-works/pi-roam": "^1.10.0"
+		"@earendil-works/pi-roam": "^1.12.0"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.3.5",
-		"@earendil-works/pi-roam": "1.11.0",
+		"@earendil-works/pi-roam": "1.12.0",
 		"@types/node": "22.19.19",
 		"typescript": "7.1.1-rc"
 	},

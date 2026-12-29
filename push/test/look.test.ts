@@ -19,6 +19,7 @@ it("offers notifications, and its worker shows a push beside Pi's own", { skip: 
 			plugins: [copy.root],
 			as: (server) => owner(server, context),
 			viewport: PHONE,
+			serviceWorker: "the push worker is what is looked at",
 			allowWarnings: "only the notifications are looked at here",
 		},
 		context,
