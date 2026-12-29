@@ -3,7 +3,7 @@ import { Button, SideNavigation } from "@earendil-works/elanor-react";
 import type { SelectionRow, WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { ErrorLine, useAction, useMessages, useSelection } from "@earendil-works/pi-roam/v1/web";
 import { type RailModel, type RailRow, RailRowView } from "@earendil-works/pi-roam/v1/web/coding";
-import { memo, useEffect, useMemo, useState } from "react";
+import { createContext, memo, useContext, useEffect, useMemo, useState } from "react";
 import { Badge, splitEmoji } from "./badge.tsx";
 import { ActiveSessions } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -108,7 +108,10 @@ function LeftRow({
 	return selected ? <ActiveRow model={model} row={read} state="recent" /> : null;
 }
 
-/** A session in two lines: the app's own row, then its project and what it is at. */
+/** The project an active row's badge is for, which the app's row doesn't pass on to its icon. */
+const ProjectName = createContext<string | undefined>(undefined);
+
+/** A session in two lines: the app's own row with its project's badge in front, then the project and what it is at. */
 const ActiveRow = memo(function ActiveRow({
 	row,
 	state,
@@ -121,15 +124,28 @@ const ActiveRow = memo(function ActiveRow({
 	const { t } = useMessages(messages);
 	const railRow = useMemo(() => railRowOf(row), [row]);
 	const parent = model.source.useName(row.parent);
-	const project = row.parent !== model.root && parent.kind === "ready" ? parent.value : undefined;
+	const loose = row.parent === model.root;
+	const project = !loose && parent.kind === "ready" ? parent.value : undefined;
+	const drawn = useMemo<RailModel>(
+		() => ({
+			...model,
+			look: (of) => {
+				const look = model.look(of);
+				// A session in no project keeps its kind's icon, so the names still line up.
+				return { ...look, lead: "icon", icon: loose ? look.icon : { kind: "row", component: ProjectLead } };
+			},
+		}),
+		[model, loose],
+	);
 	return (
 		<SideNavigation.Item data-coding-item={row.row}>
 			<div className={styles.activeRow} data-sidebar-active={state}>
-				<RailRowView model={model} row={railRow} />
+				<ProjectName.Provider value={project}>
+					<RailRowView model={drawn} row={railRow} />
+				</ProjectName.Provider>
 				<div className={styles.about}>
-					{project === undefined ? null : <Badge name={project} />}
 					<span className={styles.project}>
-						{project === undefined ? (row.parent === model.root ? t("loose") : "") : splitEmoji(project).rest}
+						{loose ? t("loose") : project === undefined ? "" : splitEmoji(project).rest}
 					</span>
 					{state === "recent" ? null : (
 						<span className={styles.state} data-state={state}>
@@ -141,6 +157,11 @@ const ActiveRow = memo(function ActiveRow({
 		</SideNavigation.Item>
 	);
 });
+
+function ProjectLead() {
+	const project = useContext(ProjectName);
+	return project === undefined ? null : <Badge name={project} />;
+}
 
 function railRowOf(row: Row): RailRow {
 	const { touchedAt, attention, summary, marks } = row;

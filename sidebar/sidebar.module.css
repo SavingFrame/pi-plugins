@@ -133,10 +133,10 @@
 	color: var(--semantic-color-icon-secondary);
 }
 
-/* An active session's row: the app's own line with a second one below, its link stretched over both. */
+/* An active session's row: the app's own line with a second one close below, its link stretched over both. */
 .activeRow {
 	position: relative;
-	padding-block-end: var(--semantic-dimension-space-gap-x-small);
+	padding-block: var(--semantic-dimension-space-gap-x-small);
 	border-radius: var(--semantic-dimension-radius-small);
 }
 
@@ -144,22 +144,33 @@
 	background: var(--semantic-color-background-fill-ghost-neutral-active);
 }
 
+/* The fill is the whole item's: the app's hover rule outweighs a plain `background` here, so its colours go. */
 .activeRow > :first-child {
 	position: static;
-	background: transparent;
+	min-block-size: var(--semantic-dimension-size-small);
+	--semantic-color-background-fill-ghost-neutral-hover: transparent;
+	--semantic-color-background-fill-ghost-neutral-active: transparent;
 }
 
+/* The keyboard's focus rings both lines, not the first alone. */
+.activeRow > :first-child:has(a:focus-visible) {
+	outline: none;
+}
+
+.activeRow:has(a:focus-visible) {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+}
+
+/* Starts under the session's name, past the badge. */
 .about {
 	display: flex;
 	align-items: center;
-	gap: var(--semantic-dimension-space-gap-x-small);
-	padding-inline: var(--rail-row-start) var(--rail-row-end);
+	padding-inline: calc(var(--rail-row-start) + var(--rail-step)) var(--rail-row-end);
 	color: var(--semantic-color-text-secondary);
 	font: var(--semantic-typography-ui-tertiary);
 }
 
 .project {
-	flex: 1;
 	min-inline-size: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -169,6 +180,12 @@
 .state {
 	flex: none;
 	color: var(--semantic-color-text-information);
+}
+
+.state::before {
+	content: "·";
+	margin-inline: 0.375em;
+	color: var(--semantic-color-text-secondary);
 }
 
 .state[data-state="asks"] {
@@ -201,6 +218,11 @@
 }
 
 @media (width < 48rem) {
+	/* The app's ⋯ keeps the first line tall on a phone: the second moves up to the name. */
+	.about {
+		margin-block-start: calc((var(--semantic-dimension-size-small) - var(--semantic-dimension-size-large)) / 2);
+	}
+
 	.actions [data-icon-start],
 	.more {
 		min-block-size: var(--semantic-dimension-size-large);
