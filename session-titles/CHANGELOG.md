@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.1.1]
 
 - Fixed: sessions kept their plain name when the title model's provider had any configuration, such as a context window
   override of another model.
