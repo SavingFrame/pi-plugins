@@ -1,0 +1,12 @@
+{
+	"name": "archie-pi-plugins",
+	"private": true,
+	"type": "module",
+	"license": "MIT",
+	"repository": "github:SavingFrame/pi-plugins",
+	"chord": {
+		"plugins": [
+			"*"
+		]
+	}
+}
