@@ -16,6 +16,8 @@ export const messages = tasksPlugin.messages({
 		removeOne: (name: string) => `Remove ${name}`,
 		ended: "Ended",
 		clear: "Clear",
+		clearAsk: (count: number) => (count === 1 ? "Clear 1 ended task?" : `Clear ${count} ended tasks?`),
+		clearWhat: "Their output goes too. Running tasks are not affected.",
 		back: "All tasks",
 		tasks: "Tasks",
 		runningCount: (count: number) => `${count} running`,

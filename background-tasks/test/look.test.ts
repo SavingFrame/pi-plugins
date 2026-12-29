@@ -50,7 +50,7 @@ it("shows the chip above the composer, its list, and a task's output", { skip: B
 		["unit tests", "for i in $(seq 40); do echo \"ok $i - case $i\"; done; echo '40 passed'"],
 		[
 			"wait for files",
-			`d=/home/archie/code/service-versions; while [ -n "$(find "$d" -path "$d/node_modules" -prune -o -type f -mmin -3 -print -quit)" ]; do sleep 10; done; echo "quiet for 3 minutes"; for name in one two three four five; do echo "checked $name in $d"; done; echo "all of them are done"`,
+			`d=/home/me/code/service-versions; while [ -n "$(find "$d" -path "$d/node_modules" -prune -o -type f -mmin -3 -print -quit)" ]; do sleep 10; done; echo "quiet for 3 minutes"; for name in one two three four five; do echo "checked $name in $d"; done; echo "all of them are done"`,
 		],
 		["dev server", "echo 'VITE ready in 312 ms'; echo 'Local: http://localhost:5173/'; sleep 300"],
 	] as const;
@@ -77,6 +77,13 @@ it("shows the chip above the composer, its list, and a task's output", { skip: B
 		await browser.wait("document.body.innerText.includes('40 passed')");
 		await new Promise((resolve) => setTimeout(resolve, 500));
 		await shot("popover");
+		// Clear asks in a popover of its own; that one closing leaves the list open.
+		await browser.click("[data-tasks-list] > div > button");
+		await browser.settled("[data-things-confirm-popover]");
+		await shot("popover-clear");
+		await browser.click("[data-things-confirm-cancel]");
+		await browser.wait("document.querySelector('[data-things-confirm-popover]') === null");
+		assert.equal(await browser.evaluate("document.querySelector('[data-tasks-list]') !== null"), true);
 		// The subagents' bar coming into the row takes the chip in, and leaves it behind when it goes.
 		await browser.evaluate(`(() => {
 			const bar = document.createElement("div");
@@ -95,6 +102,15 @@ it("shows the chip above the composer, its list, and a task's output", { skip: B
 		await browser.wait("document.querySelector('[data-tasks-pane] [data-tasks-list]') !== null");
 		await new Promise((resolve) => setTimeout(resolve, 500));
 		await shot("pane");
+		await browser.colorScheme("light");
+		await new Promise((resolve) => setTimeout(resolve, 500));
+		await shot("pane-light");
+		await browser.click("[data-tasks-list] [data-things-confirm-popover], [data-tasks-list] > div > button");
+		await browser.settled("[data-things-confirm-popover]");
+		await shot("clear");
+		await browser.click("[data-things-confirm-cancel]");
+		await browser.wait("document.querySelector('[data-things-confirm-popover]') === null");
+		await browser.colorScheme("dark");
 		await browser.click("[data-tasks-pane] [data-task='3'] button");
 		await browser.wait("document.querySelector('[data-task-command] [aria-expanded=false]') !== null");
 		await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -103,6 +119,19 @@ it("shows the chip above the composer, its list, and a task's output", { skip: B
 		await browser.wait("document.querySelector('[data-task-command] [aria-expanded=true]') !== null");
 		await new Promise((resolve) => setTimeout(resolve, 500));
 		await shot("command-open");
+		// By keyboard: Remove leaves the focus on the next row's act, Stop on the stopped row.
+		await browser.click("[data-tasks-pane] header button");
+		await browser.wait("document.querySelector('[data-tasks-pane] [data-tasks-list]') !== null");
+		const act = (task: number) => `[data-tasks-pane] [data-task='${task}'] > button:last-child`;
+		await browser.evaluate(`document.querySelector("${act(3)}").focus()`);
+		await browser.enter();
+		await browser.wait(`document.activeElement === document.querySelector("${act(2)}")`);
+		await browser.evaluate(`document.querySelector("${act(4)}").focus()`);
+		await browser.enter();
+		await browser.wait(
+			"document.activeElement === document.querySelector('[data-tasks-pane] [data-task=\"4\"] > button')",
+		);
+		await shot("focus");
 	} finally {
 		await server.host.root(
 			async (ctx) => {

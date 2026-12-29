@@ -94,7 +94,7 @@ function TaskOutput({
 				}}
 				ref={output}
 			>
-				{text === "" ? t("noOutput") : text}
+				{text === "" ? t("noOutput") : (text ?? (error === undefined && t("loading")))}
 			</pre>
 		</>
 	);
